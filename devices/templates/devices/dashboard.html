@@ -1,0 +1,8 @@
+{% extends 'devices/base.html' %}
+{% block content %}<dl class="metrics">
+<div><dt>Total devices</dt><dd>{{ totals.total }}</dd></div><div><dt>Online</dt><dd class="online">{{ totals.online }}</dd></div>
+<div><dt>Offline</dt><dd class="offline">{{ totals.offline }}</dd></div><div><dt>Locations</dt><dd>{{ totals.locations }}</dd></div></dl>
+<div class="section"><h2>Inventory by location</h2><a href="{% url 'devices:inventory' %}">View inventory</a></div>
+{% if sites %}<table><thead><tr><th>Location</th><th>Devices</th><th>Offline</th></tr></thead><tbody>
+{% for site in sites %}<tr><td><a href="{% url 'devices:inventory' %}?q={{ site.location|urlencode }}">{{ site.location }}</a></td><td>{{ site.total }}</td><td>{{ site.offline }}</td></tr>{% endfor %}</tbody></table>
+{% else %}<p>No devices registered.</p>{% endif %}{% endblock %}
