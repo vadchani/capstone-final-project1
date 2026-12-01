@@ -1,0 +1,1 @@
+"""Management extensions for the devices app."""
