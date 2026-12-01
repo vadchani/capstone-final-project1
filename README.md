@@ -2,6 +2,8 @@
 
 NetPulse is a local network inventory lab built with Django 5.2, SQLite, Django Admin, server-rendered templates, and plain CSS. Status is maintained by an administrator; the application does not probe devices. The `netpulse_django` **project** owns configuration and root routing. The `devices` **app** owns the inventory model, migration, Admin rules, views, templates, styles, tests, and seed command.
 
+![NetPulse dashboard showing device status totals and inventory by location](evidence/dashboard.png)
+
 ## Start the lab
 
 Open this folder as its own VS Code workspace. Use Python 3.12 (verified) and run these commands from the directory containing `manage.py`:
